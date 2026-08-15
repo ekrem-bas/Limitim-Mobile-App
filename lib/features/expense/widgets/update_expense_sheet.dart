@@ -159,6 +159,7 @@ class _UpdateExpenseSheetState extends State<UpdateExpenseSheet> {
                 initialDate: widget.expense.date,
                 firstDate: DateTime(2000),
                 lastDate: DateTime(2101),
+                locale: const Locale('tr', 'TR'),
               );
 
               if (pickedDate != null) {
