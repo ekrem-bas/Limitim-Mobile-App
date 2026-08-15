@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:limitim/core/widgets/amount_text_field.dart';
 import 'package:limitim/features/expense/bloc/session_bloc.dart';
 import 'package:limitim/features/expense/models/expense.dart';
@@ -22,8 +23,11 @@ class _UpdateExpenseSheetState extends State<UpdateExpenseSheet> {
   final String _cancelButtonText = "Vazgeç";
   final String _titleErrorText = "Başlık gerekli";
   final String _amountErrorText = "Geçerli bir tutar girin";
+  final String _dateLabelText = "Tarih";
 
   late final TextEditingController _titleController;
+  late final TextEditingController _dateController;
+  final DateFormat _dateFormatter = DateFormat('dd.MM.yyyy EEEE', 'tr_TR');
   final ScrollController _titleScrollController = ScrollController();
   final FocusNode _amountFocusNode = FocusNode();
   double? _currentAmount;
@@ -35,6 +39,9 @@ class _UpdateExpenseSheetState extends State<UpdateExpenseSheet> {
     super.initState();
     // set initial values from the expense to be updated
     _titleController = TextEditingController(text: widget.expense.title);
+    _dateController = TextEditingController(
+      text: _dateFormatter.format(widget.expense.date),
+    );
     _currentAmount = widget.expense.amount;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -51,12 +58,14 @@ class _UpdateExpenseSheetState extends State<UpdateExpenseSheet> {
   void dispose() {
     super.dispose();
     _titleController.dispose();
+    _dateController.dispose();
     _titleScrollController.dispose();
   }
 
   void _submit() {
     final title = _titleController.text.trim();
     final amount = _currentAmount;
+    final dateText = _dateController.text.trim();
 
     setState(() {
       _titleError = title.isEmpty ? _titleErrorText : null;
@@ -68,6 +77,7 @@ class _UpdateExpenseSheetState extends State<UpdateExpenseSheet> {
       final updatedExpense = widget.expense.copyWith(
         title: title,
         amount: amount!,
+        date: _dateFormatter.parse(dateText),
       );
 
       // dispatch the update event to the bloc
@@ -128,6 +138,36 @@ class _UpdateExpenseSheetState extends State<UpdateExpenseSheet> {
             },
           ),
 
+          const SizedBox(height: 16),
+
+          // Tarih düzenleme kısmı
+          // Öncelikle mevcut tarihi göstermek için bir date picker
+          TextFormField(
+            controller: _dateController,
+            readOnly: true,
+            decoration: InputDecoration(
+              labelText: _dateLabelText,
+              border: const OutlineInputBorder(),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 16,
+              ),
+            ),
+            onTap: () async {
+              DateTime? pickedDate = await showDatePicker(
+                context: context,
+                initialDate: widget.expense.date,
+                firstDate: DateTime(2000),
+                lastDate: DateTime(2101),
+              );
+
+              if (pickedDate != null) {
+                setState(() {
+                  _dateController.text = _dateFormatter.format(pickedDate);
+                });
+              }
+            },
+          ),
           const SizedBox(height: 24),
 
           _updateButton(),

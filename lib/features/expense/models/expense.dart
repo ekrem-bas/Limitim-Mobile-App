@@ -27,13 +27,13 @@ class Expense {
     required this.date,
   });
 
-  Expense copyWith({String? title, double? amount}) {
+  Expense copyWith({String? title, double? amount, DateTime? date}) {
     return Expense(
       id: id,
       monthId: monthId,
       title: title ?? this.title,
       amount: amount ?? this.amount,
-      date: date,
+      date: date ?? this.date,
     );
   }
 }
