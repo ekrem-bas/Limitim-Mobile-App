@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Animated page indicator dots for onboarding screens
 class PageIndicator extends StatelessWidget {

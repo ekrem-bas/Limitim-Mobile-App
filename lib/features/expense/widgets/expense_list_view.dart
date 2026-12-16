@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:limitim/features/expense/models/expense.dart';
 import 'package:limitim/features/expense/widgets/expense_list_item.dart';
 

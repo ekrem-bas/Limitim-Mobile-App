@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:limitim/core/utils/decimal_currency_formatter.dart';
 import 'package:limitim/core/utils/integer_currency_formatter.dart';

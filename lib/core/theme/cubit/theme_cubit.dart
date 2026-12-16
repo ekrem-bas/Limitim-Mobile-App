@@ -1,5 +1,5 @@
 // features/settings/cubit/theme_cubit.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 // hydrated bloc because we want to persist the theme selection across app restarts

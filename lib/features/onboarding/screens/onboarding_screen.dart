@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:limitim/features/onboarding/cubit/onboarding_cubit.dart';
 import 'package:limitim/features/onboarding/models/onboarding_page_data.dart';

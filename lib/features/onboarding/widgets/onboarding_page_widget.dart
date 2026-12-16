@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:limitim/features/onboarding/models/onboarding_page_data.dart';
 
 /// Reusable widget for displaying onboarding page content
